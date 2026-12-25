@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moaz Mohsen Elagrami | Digital Card</title>
+  <meta name="theme-color" content="#0B0D12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #131722;
+      --surface-hover: #1A202E;
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+
+      /* Card 1: Novativa Brand Colors */
+      --nov-blue: #1D428A;
+      --nov-pink: #D81B60;
+
+      /* Card 2: Engineering / IT */
+      --eng-accent: #06B6D4;
+
+      /* Card 3: AI Tutor */
+      --ai-accent: #8B5CF6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      text-align: center;
+      padding: 24px 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--nov-pink), var(--nov-blue), var(--eng-accent));
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #1F2937;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .roles {
+      font-size: 0.82rem;
+      color: #D1D5DB;
+      font-weight: 500;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .bio {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    /* Social Row */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .social-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Section Label */
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-left: 4px;
+      margin-bottom: -10px;
+    }
+
+    /* Base Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 16px;
+      font-size: 0.83rem;
+      color: #D1D5DB;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .info-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+      transition: background 0.2s;
+    }
+
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mini-btn.wa {
+      color: #4ADE80;
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    /* Action Buttons Row */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .card-actions.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* --- CARD 1: NOVATIVA STYLE --- */
+    .card-novativa {
+      border-color: rgba(216, 27, 96, 0.35);
+      background: linear-gradient(160deg, rgba(29, 66, 138, 0.22) 0%, var(--surface) 55%, rgba(216, 27, 96, 0.12) 100%);
+    }
+
+    .card-novativa::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--nov-pink), var(--nov-blue));
+    }
+
+    .card-novativa .badge {
+      background: rgba(216, 27, 96, 0.16);
+      color: #F472B6;
+      border: 1px solid rgba(216, 27, 96, 0.3);
+    }
+
+    .btn-nov-primary {
+      background: linear-gradient(135deg, var(--nov-pink), var(--nov-blue));
+      color: #FFFFFF;
+    }
+
+    .btn-nov-secondary {
+      background: rgba(29, 66, 138, 0.28);
+      color: #BFDBFE;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    /* --- CARD 2: ENGINEERING / IT STYLE --- */
+    .card-eng {
+      border-color: rgba(6, 182, 212, 0.28);
+      background: linear-gradient(160deg, rgba(6, 182, 212, 0.1) 0%, var(--surface) 60%);
+    }
+
+    .card-eng::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--eng-accent);
+    }
+
+    .card-eng .badge {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-eng-primary {
+      background: var(--eng-accent);
+      color: #082F49;
+    }
+
+    /* --- CARD 3: AI TUTOR STYLE --- */
+    .card-ai {
+      border-color: rgba(139, 92, 246, 0.3);
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.14) 0%, var(--surface) 60%);
+    }
+
+    .card-ai::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--ai-accent);
+    }
+
+    .card-ai .badge {
+      background: rgba(139, 92, 246, 0.16);
+      color: #C4B5FD;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-ai-primary {
+      background: var(--ai-accent);
+      color: #FFFFFF;
+    }
+
+    .btn-yt {
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #6B7280;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- PROFILE HEADER -->
+    <section class="profile-header">
+      <div class="avatar-wrap">
+        <!-- لتغيير الصورة: استبدل ملف profile.jpeg في نفس الفولدر بنفس الاسم -->
+        <img src="profile.jpeg" alt="Moaz Mohsen Elagrami" class="avatar" onerror="this.style.display='none'" />
+      </div>
+      <h1>Moaz Mohsen Elagrami</h1>
+      <p class="roles">
+        GM &amp; Co-Founder Novativa &bull; AI Tutor (Egyptian Baccalaureate)<br />
+        IT Freelancer &bull; Electrical &amp; Control Engineering Student
+      </p>
+      <p class="bio">
+        Bridging business leadership, embedded &amp; IT solutions, and practical AI education—helping brands stand out, systems run reliably, and students master tech.
+      </p>
+
+      <div class="socials">
+        <a class="social-btn" href="https://www.linkedin.com/in/moaz-elagrami-881544289" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-btn" href="https://www.facebook.com/moaz.elagrami" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+          Facebook
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/moazelagrami/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+          Instagram
+        </a>
+      </div>
+    </section>
+
+    <div class="section-title">Choose a Contact Card</div>
+
+    <!-- CARD 1: NOVATIVA -->
+    <article class="card card-novativa">
+      <div class="card-top">
+        <div>
+          <span class="badge">Business &amp; Advertising</span>
+          <h2>Novativa</h2>
+          <p class="card-sub">GM &amp; Co-Founder &bull; Laser Cutting &amp; Engraving</p>
+        </div>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-text">0109 197 7117</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="tel:+201091977117">Call</a>
+            <a class="mini-btn wa" href="https://wa.me/201091977117" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-text">0108 022 1415</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="tel:+201080221415">Call</a>
+            <a class="mini-btn wa" href="https://wa.me/201080221415" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-text">novativa.sales@gmail.com</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="mailto:novativa.sales@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions two-col">
+        <button class="btn btn-nov-primary" onclick="downloadVCard('novativa')">
+          <svg viewBox="0 0 24 24"><path d="M15 14C12.33 14 7 15.33 7 18V20H23V18C23 15.33 17.67 14 15 14M15 12A4 4 0 0 0 19 8A4 4 0 0 0 15 4A4 4 0 0 0 11 8A4 4 0 0 0 15 12M5 13.28L7.45 14.77L6.8 11.96L9 10.08L6.11 9.83L5 7.19L3.87 9.83L1 10.08L3.18 11.96L2.5 14.77L5 13.28Z"/></svg>
+          Save Contact
+        </button>
+        <a class="btn btn-nov-secondary" href="https://novativa.netlify.app/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M16.36 14C16.44 13.34 16.5 12.68 16.5 12S16.44 10.66 16.36 10H19.74C19.9 10.64 20 11.31 20 12S19.9 13.36 19.74 14M14.59 19.56C15.19 18.45 15.65 17.25 15.97 16H18.92C17.96 17.65 16.43 18.93 14.59 19.56M14.34 14H9.66C9.56 13.34 9.5 12.68 9.5 12S9.56 10.65 9.66 10H14.34C14.43 10.65 14.5 11.32 14.5 12S14.43 13.34 14.34 14M12 19.96C11.17 18.76 10.5 17.43 10.09 16H13.91C13.5 17.43 12.83 18.76 12 19.96M8 8H5.08C6.03 6.34 7.57 5.06 9.4 4.44C8.8 5.55 8.35 6.75 8 8M5.08 16H8C8.35 17.25 8.8 18.45 9.4 19.56C7.57 18.93 6.03 17.65 5.08 16M4.26 14C4.1 13.36 4 12.69 4 12S4.1 10.64 4.26 10H7.64C7.56 10.66 7.5 11.32 7.5 12S7.56 13.34 7.64 14M12 4.03C12.83 5.23 13.5 6.57 13.91 8H10.09C10.5 6.57 11.17 5.23 12 4.03M18.92 8H15.97C15.65 6.75 15.19 5.55 14.59 4.44C16.43 5.07 17.96 6.34 18.92 8M12 2C6.47 2 2 6.5 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2Z"/></svg>
+          Website
+        </a>
+      </div>
+    </article>
+
+    <!-- CARD 2: ENGINEERING / IT & EMBEDDED -->
+    <article class="card card-eng">
+      <div class="card-top">
+        <div>
+          <span class="badge">Engineering &amp; Tech</span>
+          <h2>IT &amp; Embedded Systems</h2>
+          <p class="card-sub">IT Freelancer &bull; Electrical &amp; Control Engineering</p>
+        </div>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-text">0109 197 7117</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="tel:+201091977117">Call</a>
+            <a class="mini-btn wa" href="https://wa.me/201091977117" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-text">moazelagrami@gmail.com</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="mailto:moazelagrami@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-eng-primary" onclick="downloadVCard('engineering')">
+          <svg viewBox="0 0 24 24"><path d="M15 14C12.33 14 7 15.33 7 18V20H23V18C23 15.33 17.67 14 15 14M15 12A4 4 0 0 0 19 8A4 4 0 0 0 15 4A4 4 0 0 0 11 8A4 4 0 0 0 15 12M5 13.28L7.45 14.77L6.8 11.96L9 10.08L6.11 9.83L5 7.19L3.87 9.83L1 10.08L3.18 11.96L2.5 14.77L5 13.28Z"/></svg>
+          Save Engineering / IT Contact
+        </button>
+      </div>
+    </article>
+
+    <!-- CARD 3: AI TUTOR (BACCALAUREATE) -->
+    <article class="card card-ai">
+      <div class="card-top">
+        <div>
+          <span class="badge">Education &amp; Tutoring</span>
+          <h2>AI &amp; Programming Tutor</h2>
+          <p class="card-sub">Egyptian Baccalaureate Curriculum</p>
+        </div>
+      </div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-text">0109 197 7117</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="tel:+201091977117">Call</a>
+            <a class="mini-btn wa" href="https://wa.me/201091977117" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-text">moazelagrami@gmail.com</span>
+          <div class="mini-actions">
+            <a class="mini-btn" href="mailto:moazelagrami@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions two-col">
+        <button class="btn btn-ai-primary" onclick="downloadVCard('tutor')">
+          <svg viewBox="0 0 24 24"><path d="M15 14C12.33 14 7 15.33 7 18V20H23V18C23 15.33 17.67 14 15 14M15 12A4 4 0 0 0 19 8A4 4 0 0 0 15 4A4 4 0 0 0 11 8A4 4 0 0 0 15 12M5 13.28L7.45 14.77L6.8 11.96L9 10.08L6.11 9.83L5 7.19L3.87 9.83L1 10.08L3.18 11.96L2.5 14.77L5 13.28Z"/></svg>
+          Save Contact
+        </button>
+        <a class="btn btn-yt" href="https://www.youtube.com/channel/UCznTKfLdzLuUgAQPG5DiDBA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M10 15L15.19 12L10 9V15M21.56 7.17C21.69 7.64 21.78 8.27 21.84 9.07C21.91 9.87 21.94 10.56 21.94 11.16L22 12C22 14.19 21.84 15.8 21.56 16.83C21.31 17.73 20.73 18.31 19.83 18.56C19.36 18.69 18.5 18.78 17.18 18.84C15.88 18.91 14.69 18.94 13.59 18.94L12 19C7.81 19 5.2 18.84 4.17 18.56C3.27 18.31 2.69 17.73 2.44 16.83C2.31 16.36 2.22 15.73 2.16 14.93C2.09 14.13 2.06 13.44 2.06 12.84L2 12C2 9.81 2.16 8.2 2.44 7.17C2.69 6.27 3.27 5.69 4.17 5.44C4.64 5.31 5.5 5.22 6.82 5.16C8.12 5.09 9.31 5.06 10.41 5.06L12 5C16.19 5 18.8 5.16 19.83 5.44C20.73 5.69 21.31 6.27 21.56 7.17Z"/></svg>
+          YouTube
+        </a>
+      </div>
+    </article>
+
+    <footer>&copy; 2026 Moaz Mohsen Elagrami</footer>
+  </main>
+
+  <script>
+    function downloadVCard(type) {
+      let vcf = [];
+      let filename = "Moaz_Elagrami.vcf";
+
+      if (type === "novativa") {
+        filename = "Moaz_Elagrami_Novativa.vcf";
+        vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Elagrami;Moaz;Mohsen;;",
+          "FN:Moaz Mohsen Elagrami (Novativa)",
+          "ORG:Novativa",
+          "TITLE:GM & Co-Founder",
+          "TEL;TYPE=CELL,VOICE:+201091977117",
+          "TEL;TYPE=WORK,VOICE:+201080221415",
+          "EMAIL;TYPE=WORK,INTERNET:novativa.sales@gmail.com",
+          "EMAIL;TYPE=PREF,INTERNET:moazelagrami@gmail.com",
+          "EMAIL;TYPE=HOME,INTERNET:moazelagrami@hotmail.com",
+          "URL:https://novativa.netlify.app/",
+          "END:VCARD"
+        ];
+      } else if (type === "engineering") {
+        filename = "Moaz_Elagrami_Engineering_IT.vcf";
+        vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Elagrami;Moaz;Mohsen;;",
+          "FN:Moaz Mohsen Elagrami (IT & Embedded)",
+          "TITLE:IT Freelancer | Electrical & Control Engineering",
+          "TEL;TYPE=CELL,VOICE:+201091977117",
+          "EMAIL;TYPE=PREF,INTERNET:moazelagrami@gmail.com",
+          "EMAIL;TYPE=HOME,INTERNET:moazelagrami@hotmail.com",
+          "URL:https://www.linkedin.com/in/moaz-elagrami-881544289",
+          "END:VCARD"
+        ];
+      } else if (type === "tutor") {
+        filename = "Moaz_Elagrami_AI_Tutor.vcf";
+        vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Elagrami;Moaz;Mohsen;;",
+          "FN:Moaz Mohsen Elagrami (AI Tutor)",
+          "TITLE:AI & Programming Tutor (Egyptian Baccalaureate)",
+          "TEL;TYPE=CELL,VOICE:+201091977117",
+          "EMAIL;TYPE=PREF,INTERNET:moazelagrami@gmail.com",
+          "EMAIL;TYPE=HOME,INTERNET:moazelagrami@hotmail.com",
+          "URL:https://www.youtube.com/channel/UCznTKfLdzLuUgAQPG5DiDBA",
+          "END:VCARD"
+        ];
+      }
+
+      const blob = new Blob([vcf.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
